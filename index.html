@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Abdurahmon Rahmatov — shaxsiy sahifa</title>
+  <style>
+    /* Ranglarni shu yerdan o'zgartirish mumkin */
+    :root {
+      --fon: #070b17;
+      --karta: #0f1730;
+      --chiziq: #1f2d55;
+      --kok: #3b82f6;
+      --och-kok: #38bdf8;
+      --matn: #e6edff;
+      --xira: #93a3c7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background-color: var(--fon);
+      background-image:
+        linear-gradient(rgba(59, 130, 246, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, .07) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--matn);
+      line-height: 1.6;
+    }
+
+    .quti { width: min(960px, 100% - 40px); margin-inline: auto; }
+
+    /* Menyu */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7, 11, 23, .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--chiziq);
+    }
+    nav .quti {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+    }
+    .logo { font: 700 18px Consolas, monospace; color: var(--och-kok); }
+    .havolalar { display: flex; flex-wrap: wrap; gap: 20px; }
+    .havolalar a { color: var(--xira); text-decoration: none; font-size: 15px; }
+    .havolalar a:hover, .havolalar a:focus-visible { color: var(--och-kok); }
+
+    /* Bosh qism */
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+      padding: 80px 0 60px;
+    }
+    .salom { font-family: Consolas, monospace; color: var(--och-kok); }
+    h1 { font-size: clamp(36px, 7vw, 60px); line-height: 1.1; margin: 10px 0 16px; }
+    h1 span {
+      background: linear-gradient(90deg, var(--kok), var(--och-kok));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .yozuv { font: 20px Consolas, monospace; color: var(--xira); min-height: 32px; }
+    .yozuv::after { content: "▌"; color: var(--och-kok); animation: miltilla 1s steps(1) infinite; }
+    @keyframes miltilla { 50% { opacity: 0; } }
+
+    .tugma {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 12px 26px;
+      border-radius: 10px;
+      background: var(--kok);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 0 25px rgba(59, 130, 246, .45);
+      transition: transform .2s;
+    }
+    .tugma:hover { transform: translateY(-3px); }
+
+    .rasm {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 3px solid var(--kok);
+      box-shadow: 0 0 50px rgba(59, 130, 246, .5);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--karta);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--och-kok);
+    }
+    .rasm > * { grid-area: 1 / 1; }
+    .rasm img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Bo'limlar */
+    section { padding: 40px 0; scroll-margin-top: 60px; }
+    h2 { font-size: 28px; margin-bottom: 22px; }
+    h2::before { content: "// "; color: var(--kok); font-family: Consolas, monospace; }
+
+    .kartalar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .karta {
+      background: var(--karta);
+      border: 1px solid var(--chiziq);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .karta:hover {
+      transform: translateY(-5px);
+      border-color: var(--kok);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, .25);
+    }
+    .belgi { font-size: 36px; }
+    .karta h3 { margin: 8px 0 4px; font-size: 19px; }
+    .karta p { color: var(--xira); }
+
+    .medal {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-color: #a98422;
+      background: linear-gradient(120deg, #2a2110, var(--karta) 60%);
+    }
+    .medal .belgi { font-size: 64px; }
+
+    footer {
+      margin-top: 40px;
+      padding: 26px 0;
+      border-top: 1px solid var(--chiziq);
+      text-align: center;
+      color: var(--xira);
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      header { grid-template-columns: 1fr; text-align: center; padding-top: 50px; }
+      .rasm { order: -1; margin-inline: auto; width: 170px; height: 170px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .karta, .tugma { transition: none; }
+      .yozuv::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="quti">
+      <div class="logo">&lt;Abdurahmon /&gt;</div>
+      <div class="havolalar">
+        <a href="#men">Men haqimda</a>
+        <a href="#fanlar">Fanlar</a>
+        <a href="#yutuq">Yutuqlar</a>
+        <a href="#orzu">Orzum</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="quti">
+
+    <header>
+      <div>
+        <p class="salom">Salom, men</p>
+        <h1>Abdurahmon <span>Rahmatov</span></h1>
+        <p class="yozuv" id="yozuv" aria-label="Bo'lajak dasturchi va tadbirkor"></p>
+        <a class="tugma" href="#men">Men bilan tanishing</a>
+      </div>
+      <!-- Rasm qo'yish uchun shu papkaga "rasm.jpg" nomli fayl tashlang -->
+      <div class="rasm">
+        <span>AR</span>
+        <img src="rasm.jpg" alt="Abdurahmon Rahmatov" onerror="this.remove()">
+      </div>
+    </header>
+
+    <section id="men">
+      <h2>Men haqimda</h2>
+      <div class="karta">
+        <p>
+          Men maktabda <strong>5-sinfda</strong> o'qiyman. Kompyuter o'rganyapman va
+          kelajakda <strong>dasturchi</strong> hamda <strong>tadbirkor</strong> bo'lmoqchiman.
+          Karate bilan ham shug'ullanaman.
+        </p>
+      </div>
+    </section>
+
+    <section id="fanlar">
+      <h2>Sevimli fanlarim va ko'nikmam</h2>
+      <div class="kartalar">
+        <div class="karta">
+          <div class="belgi">📐</div>
+          <h3>Matematika</h3>
+          <p>Sonlar va masalalar bilan ishlashni yoqtiraman.</p>
+        </div>
+        <div class="karta">
+          <div class="belgi">🏃</div>
+          <h3>Jismoniy tarbiya</h3>
+          <p>Sport meni kuchli va chaqqon qiladi.</p>
+        </div>
+        <div class="karta">
+          <div class="belgi">💻</div>
+          <h3>Kompyuter</h3>
+          <p>Kompyuterni o'rganyapman va bilimimni oshiryapman.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="yutuq">
+      <h2>Yutuqlarim</h2>
+      <div class="karta medal">
+        <div class="belgi">🥇</div>
+        <div>
+          <h3>Karate — 1-o'rin</h3>
+          <p>Karate bo'yicha birinchi o'rin medalini qo'lga kiritganman.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="orzu">
+      <h2>Orzum</h2>
+      <div class="kartalar">
+        <div class="karta">
+          <div class="belgi">🚀</div>
+          <h3>Dasturchi</h3>
+          <p>Foydali dasturlar va saytlar yaratmoqchiman.</p>
+        </div>
+        <div class="karta">
+          <div class="belgi">💼</div>
+          <h3>Tadbirkor</h3>
+          <p>Kelajakda o'z ishimni ochmoqchiman.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© <span id="yil"></span> Abdurahmon Rahmatov</footer>
+
+  <script>
+    // Bosh sahifada yozilib turadigan so'zlar
+    const sozlar = [
+      "Bo'lajak dasturchi",
+      "Bo'lajak tadbirkor",
+      "Karate: 1-o'rin 🥋",
+      "5-sinf o'quvchisi"
+    ];
+    const joy = document.getElementById("yozuv");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      joy.textContent = "Bo'lajak dasturchi va tadbirkor";
+    } else {
+      let soz = 0, uzunlik = 0, ochirish = false;
+
+      (function yoz() {
+        const harflar = Array.from(sozlar[soz]);
+        uzunlik += ochirish ? -1 : 1;
+        joy.textContent = harflar.slice(0, uzunlik).join("");
+
+        let kutish = ochirish ? 40 : 90;
+        if (!ochirish && uzunlik === harflar.length) {
+          ochirish = true;
+          kutish = 1500;
+        } else if (ochirish && uzunlik === 0) {
+          ochirish = false;
+          soz = (soz + 1) % sozlar.length;
+          kutish = 300;
+        }
+        setTimeout(yoz, kutish);
+      })();
+    }
+
+    document.getElementById("yil").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
